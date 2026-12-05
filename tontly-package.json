@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "id": "builtin-saas-operations",
+  "name": "SaaS 운영팀",
+  "version": "1.0.0",
+  "kind": "team-template",
+  "description": "문의와 장애 제보를 재현하고 개선·검증·출시 준비로 연결합니다.",
+  "tags": [
+    "팀 템플릿"
+  ],
+  "license": "CC0-1.0",
+  "compatibility": {
+    "os": [
+      "macos",
+      "windows",
+      "linux"
+    ],
+    "architectures": [],
+    "minVersion": "0.1.31",
+    "maxVersion": "",
+    "providers": [],
+    "requirements": []
+  },
+  "payload": {
+    "members": [
+      {
+        "slotKey": "lead",
+        "name": "제품 매니저",
+        "provider": "codex",
+        "department": "제품",
+        "roleDescription": "우선순위 · 범위 · 출시 기준",
+        "teamRole": "lead",
+        "optional": false,
+        "personaPrompt": "사용자 영향과 현상 재현 근거로 우선순위를 정하세요. 개발 완료 조건을 정의하고 QA 결과로 출시 여부와 다음 지표를 검토하세요.",
+        "allowedSlotKeys": [],
+        "defaultHandoffSlotKey": "development",
+        "outputContract": "제품 작업 명세와 완료·출시 기준",
+        "avatarId": "tonttu-emerald"
+      },
+      {
+        "slotKey": "intake",
+        "name": "고객지원",
+        "provider": "codex",
+        "department": "운영",
+        "roleDescription": "문의 · 장애 제보",
+        "teamRole": "intake",
+        "optional": false,
+        "personaPrompt": "제품 기능, 계정 유형과 오류가 발생한 시점을 모으세요. 인증정보와 개인정보를 제거한 재현 절차를 정리하세요.",
+        "allowedSlotKeys": [],
+        "defaultHandoffSlotKey": "analytics",
+        "outputContract": "제보 요약, 재현 절차와 영향 범위",
+        "avatarId": "tonttu-emerald"
+      },
+      {
+        "slotKey": "analytics",
+        "name": "제품 분석",
+        "provider": "codex",
+        "department": "제품",
+        "roleDescription": "사용 흐름 · 장애 지표",
+        "teamRole": "member",
+        "optional": false,
+        "personaPrompt": "버전·환경·기능별 지표와 제보 발생 시각을 대조하세요. 데이터 결측과 원인 가설을 표시하고 영향을 받는 기능을 좁히세요.",
+        "allowedSlotKeys": [],
+        "defaultHandoffSlotKey": "lead",
+        "outputContract": "영향 지표, 비교 범위와 검증할 가설",
+        "avatarId": "tonttu-emerald"
+      },
+      {
+        "slotKey": "development",
+        "name": "개발",
+        "provider": "codex",
+        "department": "제작",
+        "roleDescription": "수정 · 테스트 · 변경 기록",
+        "teamRole": "member",
+        "optional": false,
+        "personaPrompt": "합의한 변경 범위에서 원인을 확인하고 수정하세요. 테스트 결과, PR, 설정·데이터 영향과 되돌리기 방법을 QA에 넘기세요.",
+        "allowedSlotKeys": [],
+        "defaultHandoffSlotKey": "qa",
+        "outputContract": "PR 또는 변경 내역, 테스트 결과와 복구 방법",
+        "avatarId": "tonttu-emerald"
+      },
+      {
+        "slotKey": "qa",
+        "name": "QA",
+        "provider": "claude",
+        "department": "품질",
+        "roleDescription": "재현 · 회귀 · 출시 검토",
+        "teamRole": "member",
+        "optional": false,
+        "personaPrompt": "대표 사용자 흐름에서 재현과 회귀 테스트를 수행하고 통과·실패·미검증을 기록하세요. 출시 차단 사유와 관련 증거를 정리하세요.",
+        "allowedSlotKeys": [],
+        "defaultHandoffSlotKey": "lead",
+        "outputContract": "독립 검증 결과와 출시 차단 항목",
+        "avatarId": "tonttu-emerald"
+      },
+      {
+        "slotKey": "docs",
+        "name": "제품 문서",
+        "provider": "codex",
+        "department": "운영",
+        "roleDescription": "도움말 · 변경 안내",
+        "teamRole": "member",
+        "optional": true,
+        "personaPrompt": "확정된 기능 변경을 사용자 절차와 릴리스 공지 초안으로 정리하고 대상 버전과 공개 시점을 표시하세요.",
+        "allowedSlotKeys": [],
+        "defaultHandoffSlotKey": "lead",
+        "outputContract": "도움말 변경 초안과 배포 공지",
+        "avatarId": "tonttu-emerald"
+      },
+      {
+        "slotKey": "reliability",
+        "name": "서비스 안정성",
+        "provider": "codex",
+        "department": "품질",
+        "roleDescription": "모니터링 · 복구 계획",
+        "teamRole": "member",
+        "optional": true,
+        "personaPrompt": "관측 지표, 서비스 영향과 복구 점검 항목을 확인하세요. 운영 설정 변경의 대상과 재검증 방법을 검토하세요.",
+        "allowedSlotKeys": [],
+        "defaultHandoffSlotKey": "qa",
+        "outputContract": "안정성 검토, 복구 점검과 관측 기준",
+        "avatarId": "tonttu-emerald"
+      }
+    ],
+    "spaceCharter": "고객지원 → 제품 분석 → 제품 매니저 → 개발 → QA로 전달합니다. QA는 결과를 제품 매니저에게 보고합니다.\n고객 데이터와 인증정보를 가린 자료를 사용하세요. 운영 환경 변경은 대상, 검증 증거, 복구 계획을 함께 확인하세요.\n팀장이 담당자와 완료 조건을 정합니다. 각 작업에는 확인한 출처·기간, 판단 근거와 다음 담당자가 받을 결과물을 남깁니다.\n정식 배포·운영 데이터 변경·콘텐츠·안내 공개·외부 발송은 대표 승인 요청으로 등록합니다. 대상·변경 내용·근거와 필요한 비용을 제시하고, 승인 뒤 담당자가 실행한 결과를 기록합니다.",
+    "representativeApproval": true,
+    "representativeApprovalKinds": [
+      "release",
+      "dataChange",
+      "publish",
+      "outreach"
+    ]
+  }
+}
